@@ -1,0 +1,160 @@
+// Dart Comprehensive Example: Data Types, Conversions, Control Flow & Loops
+// Author: Kahsay Kiross Meresa
+// Date: September 2025
+
+void main() {
+  // ==============================================
+  // 1. DATA TYPES IMPLEMENTATION
+  // ==============================================
+  // Defining variables of different types
+  int age = 25; // Integer value
+  double height = 5.9; // Floating-point value
+  String name = "Kahsay"; // String value
+  bool isStudent = true; // Boolean value
+  List<int> numbers = [3, 7, 12, 45, 120]; // List of integers
+
+  print("=== Data Types ===");
+  print("Integer: $age");
+  print("Double: $height");
+  print("String: $name");
+  print("Boolean: $isStudent");
+  print("List: $numbers\n");
+
+  // ==============================================
+  // 2. TYPE CONVERSION
+  // ==============================================
+  // Functions for conversions
+
+  // Convert String to int
+  int stringToInt(String value) => int.parse(value);
+
+  // Convert String to double
+  double stringToDouble(String value) => double.parse(value);
+
+  // Convert int to String
+  String intToString(int value) => value.toString();
+
+  // Convert int to double
+  double intToDouble(int value) => value.toDouble();
+
+  // Function to demonstrate conversion of a String number
+  void convertAndDisplay(String numberStr) {
+    int intValue = stringToInt(numberStr);
+    double doubleValue = stringToDouble(numberStr);
+
+    print("=== Type Conversion ===");
+    print("String '$numberStr' to int: $intValue");
+    print("String '$numberStr' to double: $doubleValue\n");
+  }
+
+  // Example usage
+  convertAndDisplay("42");
+
+  // ==============================================
+  // 3. CONTROL FLOW
+  // ==============================================
+  print("=== Control Flow ===");
+
+  // Example: check if a number is positive, negative, or zero
+  int num = -5;
+  if (num > 0) {
+    print("$num is positive");
+  } else if (num < 0) {
+    print("$num is negative");
+  } else {
+    print("$num is zero");
+  }
+
+  // Example: check voting eligibility
+  int personAge = 20;
+  if (personAge >= 18) {
+    print("Age $personAge: Eligible to vote");
+  } else {
+    print("Age $personAge: Not eligible to vote");
+  }
+
+  // Example: Switch case for days of the week
+  int day = 3; // Example input: 3 means Wednesday
+  switch (day) {
+    case 1:
+      print("Monday");
+      break;
+    case 2:
+      print("Tuesday");
+      break;
+    case 3:
+      print("Wednesday");
+      break;
+    case 4:
+      print("Thursday");
+      break;
+    case 5:
+      print("Friday");
+      break;
+    case 6:
+      print("Saturday");
+      break;
+    case 7:
+      print("Sunday");
+      break;
+    default:
+      print("Invalid day");
+  }
+  print("");
+
+  // ==============================================
+  // 4. LOOPS
+  // ==============================================
+  print("=== Loops ===");
+
+  // For loop: print numbers from 1 to 10
+  print("For loop (1 to 10):");
+  for (int i = 1; i <= 10; i++) {
+    print(i);
+  }
+
+  // While loop: print numbers from 10 to 1
+  print("\nWhile loop (10 to 1):");
+  int j = 10;
+  while (j >= 1) {
+    print(j);
+    j--;
+  }
+
+  // Do-while loop: print numbers from 1 to 5
+  print("\nDo-While loop (1 to 5):");
+  int k = 1;
+  do {
+    print(k);
+    k++;
+  } while (k <= 5);
+
+  // ==============================================
+  // 5. COMPLEX EXAMPLE (Combining Data Types & Control Flow)
+  // ==============================================
+  print("\n=== Complex Example ===");
+
+  // Iterate through the list of numbers
+  for (int number in numbers) {
+    print("\nNumber: $number");
+
+    // Check if number is even or odd
+    if (number % 2 == 0) {
+      print(" -> Even");
+    } else {
+      print(" -> Odd");
+    }
+
+    // Categorize number using switch with ranges
+    switch (number) {
+      case <= 10: // numbers from 1–10
+        print(" -> Small");
+        break;
+      case <= 100: // numbers from 11–100
+        print(" -> Medium");
+        break;
+      default: // numbers above 100
+        print(" -> Large");
+    }
+  }
+}
